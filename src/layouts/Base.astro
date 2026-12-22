@@ -49,8 +49,8 @@ const { title = "Mona's Bookmark Manager App" } = Astro.props;
       }
       :root {
         color-scheme: light dark;
-        --accent: #3b82f6;
-        --border: #8883;
+        --accent: #6578f8;
+        --border: color-mix(in srgb, currentColor 16%, transparent);
         --muted: color-mix(in srgb, currentColor 60%, transparent);
         --radius: 0.6rem;
         --font-body: 'Monaspace Neon', ui-monospace, 'SF Mono', 'Cascadia Code', monospace;
@@ -60,14 +60,24 @@ const { title = "Mona's Bookmark Manager App" } = Astro.props;
       body {
         font-family: var(--font-body);
         line-height: 1.5;
-        max-width: 40rem;
+        max-width: 44rem;
         margin: 0 auto;
-        padding: 2.5rem 1.25rem 4rem;
+        min-height: 100vh;
+        padding: 3rem 1.25rem 4rem;
+        background: radial-gradient(ellipse at 50% 0, color-mix(in srgb, var(--accent) 12%, Canvas), Canvas 36rem);
+        color: CanvasText;
       }
-      header { margin-bottom: 1.5rem; }
-      h1 { margin: 0 0 0.25rem; font-size: 1.75rem; font-family: var(--font-head); letter-spacing: -0.01em; }
+      header { margin: 0 0 1.5rem; }
+      h1 { margin: 0 0 0.35rem; font-size: clamp(1.45rem, 5vw, 1.85rem); font-family: var(--font-head); letter-spacing: -0.025em; }
       .tagline { margin: 0; color: var(--muted); }
 
+      main {
+        padding: clamp(1rem, 4vw, 1.6rem);
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        background: color-mix(in srgb, Canvas 94%, transparent);
+        box-shadow: 0 1.25rem 3.5rem color-mix(in srgb, currentColor 8%, transparent);
+      }
       form {
         display: flex;
         flex-wrap: wrap;
@@ -82,7 +92,7 @@ const { title = "Mona's Bookmark Manager App" } = Astro.props;
         border: 1px solid var(--border);
         border-radius: var(--radius);
         font: inherit;
-        background: transparent;
+        background: Canvas;
         color: inherit;
       }
       input:focus-visible,
@@ -96,9 +106,12 @@ const { title = "Mona's Bookmark Manager App" } = Astro.props;
         font: inherit;
         font-weight: 600;
         cursor: pointer;
+        transition: filter 120ms ease, transform 120ms ease;
       }
-      button:hover { filter: brightness(1.05); }
+      button:hover { filter: brightness(1.08); transform: translateY(-1px); }
       .hint { margin: 0 0 1.5rem; font-size: 0.8rem; color: var(--muted); }
+      .hint code { color: inherit; }
+      .status { min-height: 1.5em; margin: -1rem 0 1rem; font-size: 0.78rem; color: var(--muted); }
 
       #list-header {
         display: flex;
@@ -118,19 +131,22 @@ const { title = "Mona's Bookmark Manager App" } = Astro.props;
       }
       .clear:hover { border-color: currentColor; }
 
-      ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+      ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
       li.bookmark {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 0.5rem 0.75rem;
-        padding: 0.75rem 0.9rem;
+        gap: 0.5rem 1rem;
+        padding: 0.8rem 0.9rem;
         border: 1px solid var(--border);
         border-radius: var(--radius);
+        background: color-mix(in srgb, Canvas 70%, transparent);
       }
-      .bookmark .url { flex: 1 1 12rem; overflow-wrap: anywhere; }
+      .bookmark-label { display: flex; flex: 1 1 12rem; flex-wrap: wrap; align-items: center; min-width: 0; }
+      .bookmark .url { overflow-wrap: anywhere; }
+      .bookmark .separator { white-space: pre; color: var(--muted); }
       .bookmark .slug {
-        font-family: ui-monospace, "SF Mono", monospace;
+        font-family: var(--font-body);
         font-size: 0.85rem;
         padding: 0.15rem 0.5rem;
         border-radius: 999px;
@@ -146,14 +162,18 @@ const { title = "Mona's Bookmark Manager App" } = Astro.props;
       }
       .empty {
         margin: 0;
-        padding: 1.5rem;
+        padding: 1.75rem 1rem;
         text-align: center;
         color: var(--muted);
         border: 1px dashed var(--border);
         border-radius: var(--radius);
       }
 
-      footer { margin-top: 2.5rem; font-size: 0.8rem; color: var(--muted); }
+      footer { margin-top: 1.25rem; font-size: 0.75rem; text-align: center; color: var(--muted); }
+      @media (max-width: 34rem) {
+        body { padding-top: 2rem; }
+        form > button { width: 100%; }
+      }
     </style>
   </head>
   <body>
